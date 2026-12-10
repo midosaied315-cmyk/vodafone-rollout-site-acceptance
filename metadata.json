@@ -1,0 +1,6 @@
+{
+  "name": "Vodafone Site Acceptance",
+  "description": "Field engineering inspection and handover tool for Vodafone rollout sites with live pass/fail verification, media capture, and PDF, Excel, and SF6 exports.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vodafone site acceptance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Site acceptance (استلام)</h1><p>Vodafone rollout sites</p></header>
+<main>
+<section><label>Current site<select id="sl"></select></label>
+<div class="g2"><button type="button" id="nw">New site</button><button type="button" id="dl">Delete site</button></div></section>
+<section><h2>Site</h2>
+<div class="g2"><label>Site number (رقم الموقع)<input data-k="site" autocomplete="off"></label><label>Package (باكدج)<input data-k="pk" autocomplete="off"></label></div>
+<div class="g2">
+<label>Site type<select data-k="type"><option value="">Select</option><option>Rooftop</option><option>Greenfield</option><option>Palm</option></select></label>
+<label class="cb" style="align-self:end;min-height:44px"><input type="checkbox" data-k="shared">Shared site</label>
+</div>
+<div class="g2">
+<label>Date<input type="date" data-k="date"></label>
+<label>Evaluator (التقييم)<input data-k="ev"></label>
+</div>
+<div class="g2">
+<label>Contractor<input data-k="con"></label>
+<label>Contractor phone<input type="tel" inputmode="tel" data-k="ph"></label>
+</div>
+<div class="g2">
+<label>N (latitude)<input inputmode="decimal" data-k="lat"></label>
+<label>E (longitude)<input inputmode="decimal" data-k="lng"></label>
+</div>
+<p><button type="button" id="gps">Use my location</button></p>
+<div data-m="site"></div>
+</section>
+
+<section><h2>Tower</h2>
+<label>Tower type<input data-k="tt" list="tl"></label>
+<datalist id="tl"><option>Angular</option><option>Tubular</option><option>Monopole</option><option>Guyed mast</option><option>Rooftop pole</option></datalist>
+<div class="g2">
+<label>Height (m)<input type="number" inputmode="decimal" step="any" data-k="th"></label>
+<label>Manufacturer<input data-k="tm"></label>
+</div>
+<div data-m="tower"></div>
+</section>
+
+<section><h2>Layout</h2>
+<label>Layout notes<textarea data-k="lay"></textarea></label>
+<div data-m="lay"></div>
+</section>
+
+<section><h2>Antennas</h2><div id="ants"></div><div class="g2"><button type="button" id="aa">Add antenna</button><button type="button" class="pri" id="xs">Revised SF6 (Excel)</button></div></section>
+
+<section><h2>Power</h2>
+<label>Power type<select data-k="pt"><option value="">Select</option><option>ممارسة</option><option>Meter</option><option>Generator</option><option>Other</option></select></label>
+<label id="pol" hidden>Other power type<input data-k="po"></label>
+<div data-m="ptype"></div>
+</section>
+
+<section id="chk"><h2>Acceptance checks</h2><p class="hint">Readings outside the limit fail automatically.</p></section>
+
+<section><h2>Site shortcomings</h2>
+<h3 style="margin-top:12px">Missing materials</h3><div id="sml"></div>
+<h3 style="margin-top:16px">Missing consultant certificates</h3><div id="scl"></div>
+<div data-m="short"></div>
+</section>
+
+<section><h2>Concrete casting dates</h2><div id="cast"></div><button type="button" id="ac">Add date</button><div data-m="cast"></div></section>
+
+<section><h2>Required handover visits</h2>
+<label class="cb"><input type="checkbox" data-k="vc">Civil team</label>
+<label class="cb"><input type="checkbox" data-k="vk">Consultant</label>
+<div data-m="visits"></div>
+</section>
+</main>
+<div id="bar"><span id="sum"></span><button type="button" class="pri" id="xp">PDF</button><button type="button" class="pri" id="xx">Excel</button><button type="button" id="xm">Media zip</button></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
